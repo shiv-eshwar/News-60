@@ -8,3 +8,4 @@
 - 2025-02-13 19:06: quick fix
 - 2025-02-19: note session
 - 2025-03-03 18:42: quick fix
+- 2025-03-03: debug session
