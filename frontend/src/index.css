@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font for crisp UI similar to Inshorts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap");
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8fafc;
+}
+
+/***** Tailwind overrides *****/
+@layer base {
+  h1 { @apply text-4xl font-extrabold leading-tight tracking-tight; }
+  h2 { @apply text-3xl font-extrabold leading-tight tracking-tight; }
+  h3 { @apply text-2xl font-extrabold leading-tight tracking-tight; }
+}
+
+/* Subtle atmospheric gradient for installed PWA look when wide */
+@media (min-width: 768px) {
+  body { background: radial-gradient(1200px 600px at 50% -200px, #fff, #f4f8ff 70%, #eef2ff); }
+}
