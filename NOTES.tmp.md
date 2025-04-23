@@ -9,3 +9,4 @@ idea 502: mongo
 idea 105: retry
 idea 560: cors
 idea 240: mongo
+idea 547: retry
