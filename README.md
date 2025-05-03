@@ -23,3 +23,5 @@ AI Nepali news aggregator.
 <!-- sync 2025-04-09 -->
 
 <!-- sync 2025-04-17 -->
+
+<!-- sync 2025-05-03 -->
