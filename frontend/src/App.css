@@ -1,0 +1,50 @@
+/* Base resets retained; Tailwind in index.css provides utilities */
+
+/* Typography fine-tuning */
+:root {
+  --brand-50: #ffeceb;
+  --brand-600: #ed4337;
+  --brand-700: #d62828;
+  --brand-800: #b12222;
+}
+
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.anim-reveal {
+  animation: reveal 600ms ease-out both;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Read more sheet animation */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.animate-slideUp { animation: slideUp 260ms ease-out both; }
+
+/* Intersection inview subtle lift */
+.card-observe { transition: transform 300ms ease, box-shadow 300ms ease; }
+.card-observe.inview { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(0,0,0,0.08); }
+
+/* Line clamp custom utility for non-standard values */
+.line-clamp-\[8\] {
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Brand utilities for non-TW usage */
+.bg-brand-50 { background-color: var(--brand-50); }
+.bg-brand-600 { background-color: var(--brand-600); }
+.bg-brand-700 { background-color: var(--brand-700); }
+.bg-brand-800 { background-color: var(--brand-800); }
+.text-brand-700 { color: var(--brand-700); }
+
+/* Improve image rendering */
+img { image-rendering: -webkit-optimize-contrast; }
