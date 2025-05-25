@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+  # --- Frontend Service (React + Nginx) ---
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: news60_frontend
+    ports:
+      - "3000:80" # Map host port 3000 to container port 80
+    networks:
+      - news60_network
+
+  # --- Backend API Service (FastAPI) ---
+  backend:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: news60_backend
+    env_file:
+      - ./backend/.env.docker
+    environment:
+      - PYTHONPATH=/app
+    command: python -m uvicorn backend.server:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app # Mount code for hot-reloading
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - mongo
+      - redis
+    networks:
+      - news60_network
+
+  # --- Pipeline Worker Service ---
+  worker:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: news60_worker
+    env_file:
+      - ./backend/.env.docker
+    environment:
+      - PYTHONPATH=/app
+    command: python -m backend.pipeline.worker
+    volumes:
+      - .:/app
+    depends_on:
+      - backend # Depends on backend to be ready, implicitly on mongo/redis
+    networks:
+      - news60_network
+
+  # --- Pipeline Consumer Service ---
+  consumer:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: news60_consumer
+    env_file:
+      - ./backend/.env.docker
+    environment:
+      - PYTHONPATH=/app
+    command: python -m backend.pipeline.consumer
+    volumes:
+      - .:/app
+    depends_on:
+      - backend
+    networks:
+      - news60_network
+
+  # --- Database Services ---
+  mongo:
+    image: mongo:6.0
+    container_name: news60_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - news60_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: news60_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - news60_network
+
+# --- Docker Networks and Volumes ---
+networks:
+  news60_network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+    driver: local
