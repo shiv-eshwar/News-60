@@ -1,39 +1,10 @@
 # News-60
 
-AI Nepali news aggregator.
+AI-powered Nepali news aggregator. Scrapes major outlets, stores articles, and serves a React feed with auth.
 
-<!-- sync 2025-01-07 -->
+## Quick start
+```bash
+docker compose up --build
+```
 
-<!-- sync 2025-01-24 -->
-
-<!-- sync 2025-02-18 -->
-
-<!-- sync 2025-03-02 -->
-
-<!-- sync 2025-03-04 -->
-
-<!-- sync 2025-03-28 -->
-
-<!-- sync 2025-03-29 -->
-
-<!-- sync 2025-04-03 -->
-
-<!-- sync 2025-04-08 -->
-
-<!-- sync 2025-04-09 -->
-
-<!-- sync 2025-04-17 -->
-
-<!-- sync 2025-05-03 -->
-
-<!-- sync 2025-05-05 -->
-
-<!-- sync 2025-05-12 -->
-
-<!-- sync 2025-05-16 -->
-
-<!-- sync 2025-05-21 -->
-
-<!-- sync 2025-06-03 -->
-
-<!-- sync 2025-06-04 -->
+Copy `backend/.env.example` → `backend/.env`.
