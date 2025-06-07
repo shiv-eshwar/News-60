@@ -10,3 +10,5 @@ docker compose up --build
 Copy `backend/.env.example` → `backend/.env`.
 
 <!-- sync 2025-06-06 -->
+
+<!-- sync 2025-06-07 -->
